@@ -43,12 +43,13 @@
                 </a>
             </div>
 
-            <a href="/perfil" title="Meu perfil" class="flex items-center space-x-3 rounded-lg px-2 py-1 hover:bg-white/10 transition-colors">
-                <div class="h-10 w-10 rounded-full overflow-hidden bg-gray-300 flex-shrink-0">
-                    <svg class="h-full w-full text-gray-600" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M24 20.993V24H0v-3.007a12 12 0 0112-12s12 7.007 12 12zM12 12c3.313 0 6-2.687 6-6s-2.687-6-6-6-6 2.687-6 6 2.687 6 6 6z"/>
+            <a href="/perfil" title="Meu perfil" class="flex items-center space-x-3 rounded-lg pl-1 pr-2 py-1 hover:bg-white/10 transition-colors">
+                <span class="flex items-center justify-center h-10 w-10 rounded-full bg-white/15 ring-1 ring-white/30 text-white flex-shrink-0">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                </div>
+                </span>
                 <div class="user-info text-left">
                     <p class="text-xs text-gray-300">{% block funcao %}{{ current_user.funcao }}{% endblock %}</p>
                     <p class="font-semibold">{% block user %}{{ current_user.nome }}{% endblock %}</p>
