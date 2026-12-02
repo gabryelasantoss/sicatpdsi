@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Sessões de Tutoria - SICAT{% endblock %}
+
+{% block conteudo %}
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="p-6 border-b border-gray-100 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+        <h2 class="text-xl font-bold text-gray-800">Sessões de Tutoria</h2>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <form method="get" action="/sessoes/filtro" class="flex gap-2">
+                <select name="tutor" class="p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]">
+                    <option value="">Todos os tutores</option>
+                    {% for tutor in tutores %}
+                        <option value="{{ tutor.id }}">{{ tutor.nome }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="bg-white text-[#002f6c] border border-[#002f6c] px-4 py-2 rounded-lg hover:bg-[#e6f0ff] transition-colors">
+                    Filtrar
+                </button>
+            </form>
+
+            {% if current_user.funcao == 'tutor' %}
+                <a href="/sessoes/novo" class="bg-[#3498db] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors">
+                    Cadastrar horário
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 text-gray-600">
+                <tr>
+                    <th class="p-4 font-semibold">Início</th>
+                    <th class="p-4 font-semibold">Término</th>
+                    <th class="p-4 font-semibold">Tutor</th>
+                    <th class="p-4 font-semibold">Orientador</th>
+                    <th class="p-4 font-semibold">Descrição</th>
+                    <th class="p-4 font-semibold">Inscritos</th>
+                    <th class="p-4 font-semibold">Status</th>
+                    <th class="p-4 font-semibold">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sessao in sessoes %}
+                <tr class="border-t border-gray-100">
+                    <td class="p-4 text-gray-800">{{ sessao.horario_inicio.strftime('%d/%m/%Y %H:%M') if sessao.horario_inicio else '—' }}</td>
+                    <td class="p-4 text-gray-600">{{ sessao.horario_fim.strftime('%d/%m/%Y %H:%M') if sessao.horario_fim else '—' }}</td>
+                    <td class="p-4 text-gray-600">{{ sessao.tutor.nome if sessao.tutor else '—' }}</td>
+                    <td class="p-4 text-gray-600">{{ sessao.professor_orientador.nome if sessao.professor_orientador else '—' }}</td>
+                    <td class="p-4 text-gray-600">{{ sessao.descricao }}</td>
+                    <td class="p-4 text-gray-600">
+                        {% if current_user.id == sessao.tutor_id %}
+                            {% if sessao.alunos %}
+                                <ul class="space-y-1">
+                                    {% for aluno in sessao.alunos %}
+                                        <li>{{ aluno.nome }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <span class="text-gray-400">Ninguém inscrito</span>
+                            {% endif %}
+                        {% else %}
+                            {{ sessao.alunos|length }}
+                        {% endif %}
+                    </td>
+                    <td class="p-4">
+                        {% if sessao.realizada %}
+                            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700">Realizada</span>
+                        {% elif sessao.alunos|length > 0 %}
+                            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-[#002f6c]">Agendada</span>
+                        {% else %}
+                            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-600">Disponível</span>
+                        {% endif %}
+                    </td>
+                    <td class="p-4">
+                        {% if current_user.id == sessao.tutor_id %}
+                            <div class="flex items-center gap-3">
+                                {% if not sessao.realizada and sessao.alunos %}
+                                    <form method="post" action="/sessoes/realizar/{{ sessao.id }}"
+                                          onsubmit="return confirm('Registrar esta tutoria como realizada?');">
+                                        <button type="submit" class="text-green-700 font-medium hover:underline">Registrar realizada</button>
+                                    </form>
+                                {% endif %}
+                                <a href="/sessoes/editar/{{ sessao.id }}" class="text-[#002f6c] font-medium hover:underline">Editar</a>
+                                <form method="post" action="/sessoes/delete/{{ sessao.id }}"
+                                      onsubmit="return confirm('Excluir esta sessão?');">
+                                    <button type="submit" class="text-red-600 font-medium hover:underline">Excluir</button>
+                                </form>
+                            </div>
+                        {% elif current_user.funcao == 'aluno' %}
+                            {% if current_user in sessao.alunos %}
+                                <form method="post" action="/sessoes/cancelar/{{ sessao.id }}">
+                                    <button type="submit" class="text-red-600 font-medium hover:underline">Cancelar</button>
+                                </form>
+                            {% else %}
+                                <form method="post" action="/sessoes/agendar/{{ sessao.id }}">
+                                    <button type="submit" class="text-[#002f6c] font-medium hover:underline">Agendar</button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            <span class="text-gray-400">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="p-4 text-gray-500">Nenhuma sessão cadastrada.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

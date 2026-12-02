@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +7,19 @@
     <link rel="stylesheet" href="{{url_for('static', filename='css/global.css')}}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-    <title>Paagina Inicial</title>
+    <title>SICAT - Início</title>
 </head>
 <body>
     <header class="container-principal">
         <div class="navegacao flex">
-            <img src="" alt="">
+            <img src="{{url_for('static', filename='img/logo.svg')}}" alt="SICAT">
             <nav>
                 <ul class="flex">
-                    <li>home</li>
-                    <li>login</li>
-                    <li>sobre</li>
-                    <li>funcionalidades</li>
-                    <li>acesso rápido</li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
+                    <li><a href="/login">Acesso rápido</a></li>
                 </ul>
             </nav>
         </div>
@@ -36,7 +36,7 @@
         </div>
     </header>
     <main class="flex">
-        <section class="flex">
+        <section id="funcionalidades" class="flex">
             <h3>Funcionalidades</h3>
             <div class="funcionalidades flex">
                 <div class="card">
@@ -66,7 +66,7 @@
                 </div>
             </div>
         </section>
-        <section class="sobre">
+        <section id="sobre" class="sobre">
             <h3>Sobre</h3>
             <div class="flex">
                 <p>O SICAT foi criado para modernizar o programa de tutoria do IFRN. Agora, tudo o que antes era feito em planilhas e papéis está reunido em uma única plataforma,<b> simples, rápida e acessível</b>.</p>

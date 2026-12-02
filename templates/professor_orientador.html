@@ -1,29 +1,21 @@
 {% extends 'base.html' %}
+{% from '_macros.html' import cards %}
 
-{% block title %}  Professor Orientador {% endblock %}
+{% block title %}Painel do Professor Orientador - SICAT{% endblock %}
+{% block funcao %}Professor Orientador{% endblock %}
 
-{% block funcao %} Professor Orientador: {% endblock %}
-{% block user %} {{usuario}} {% endblock %}
-
-{% block info1 %} Alunos Ativos {% endblock %}
-{% block info11 %} 150 {% endblock %}
-
-{% block info2 %} Tutorias Pendentes {% endblock %}
-{% block info21 %} 12 {% endblock %}
-
-{% block info3 %} Tutorias Realizadas {% endblock %}
-{% block info31 %} 85 {% endblock %}
-
-{% block info4 %} Taxa de Engajamento Geral {% endblock %}
-{% block info41 %} 35% {% endblock %}
-
-{% block opcoes %}
-
+{% block cards %}
+{{ cards([
+    ('Sessões Supervisionadas', minhas_sessoes)
+]) }}
 {% endblock %}
 
-{% block infos %}
-    <div class="bg-white p-6 rounded-lg shadow-md">
-        <h2 class="text-xl font-bold mb-4">Lista de Todos os Tutores</h2>
-        <p>Conteúdo da lista de tutores...</p>
-    </div>
+{% block conteudo %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-xl font-bold text-gray-800 mb-2">Olá, {{ current_user.nome }}</h2>
+    <p class="text-gray-600">Supervisione as sessões de tutoria sob sua orientação.</p>
+    <a href="/sessoes" class="inline-block mt-4 bg-[#3498db] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors">
+        Ver sessões
+    </a>
+</div>
 {% endblock %}

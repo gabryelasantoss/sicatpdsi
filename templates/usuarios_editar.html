@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Usuário - SICAT{% endblock %}
+
+{% block conteudo %}
+<div class="bg-white p-6 rounded-lg shadow-md max-w-2xl">
+    <h2 class="text-xl font-bold text-gray-800 mb-6">Editar usuário</h2>
+
+    <form method="post" action="/usuarios/editar/{{ usuario.id }}" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Função</label>
+            <p class="p-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-600">{{ usuario.funcao }}</p>
+        </div>
+
+        <div>
+            <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+            <input type="text" id="nome" name="nome" value="{{ usuario.nome or '' }}" required
+                   class="w-full p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]">
+        </div>
+
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input type="email" id="email" name="email" value="{{ usuario.email or '' }}"
+                   class="w-full p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]">
+        </div>
+
+        <div>
+            <label for="tell" class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
+            <input type="text" id="tell" name="tell" value="{{ usuario.telefone or '' }}"
+                   class="w-full p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]">
+        </div>
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit" class="bg-[#3498db] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors">
+                Salvar
+            </button>
+            <a href="/painel" class="bg-white text-[#002f6c] border border-[#002f6c] px-4 py-2 rounded-lg hover:bg-[#e6f0ff] transition-colors">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

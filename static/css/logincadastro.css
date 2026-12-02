@@ -53,6 +53,7 @@ label{
     font-weight: 600;
     line-height: 20px; /* 142.857% */
     text-transform: uppercase;
+    margin-bottom: 6px;
 }
 
 
@@ -87,7 +88,7 @@ svg{
 .frente{
     z-index: 2;
 }
-input{
+input, select{
     width: 408px;
     height: 52px;
     color: #000;
@@ -98,6 +99,19 @@ input{
     border-radius: 10px;
     background: #FFF;
     border: none;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+.flash {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
 }
 .column{
     flex-direction: column;

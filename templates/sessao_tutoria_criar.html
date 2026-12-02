@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Nova Sessão - SICAT{% endblock %}
+
+{% block conteudo %}
+<div class="bg-white p-6 rounded-lg shadow-md max-w-2xl">
+    <h2 class="text-xl font-bold text-gray-800 mb-6">Cadastrar horário disponível</h2>
+
+    <form method="post" action="/sessoes/novo" class="space-y-4">
+        <div>
+            <label for="horario_inicio" class="block text-sm font-medium text-gray-700 mb-1">Início</label>
+            <input type="datetime-local" id="horario_inicio" name="horario_inicio" required
+                   class="w-full p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]">
+        </div>
+
+        <div>
+            <label for="horario_fim" class="block text-sm font-medium text-gray-700 mb-1">Término</label>
+            <input type="datetime-local" id="horario_fim" name="horario_fim" required
+                   class="w-full p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]">
+        </div>
+
+        <div>
+            <label for="professor_orientador_id" class="block text-sm font-medium text-gray-700 mb-1">Professor orientador</label>
+            <select id="professor_orientador_id" name="professor_orientador_id" required
+                    class="w-full p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]">
+                <option value="">Selecione...</option>
+                {% for orientador in orientadores %}
+                    <option value="{{ orientador.id }}">{{ orientador.nome }}</option>
+                {% endfor %}
+            </select>
+            {% if not orientadores %}
+                <p class="text-sm text-amber-600 mt-1">Nenhum professor orientador cadastrado.</p>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="descricao" class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="4"
+                      class="w-full p-2 border border-gray-300 rounded-lg focus:ring-[#002f6c] focus:border-[#002f6c]"></textarea>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit" class="bg-[#3498db] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors">
+                Criar sessão
+            </button>
+            <a href="/sessoes" class="bg-white text-[#002f6c] border border-[#002f6c] px-4 py-2 rounded-lg hover:bg-[#e6f0ff] transition-colors">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

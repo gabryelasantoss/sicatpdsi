@@ -1,29 +1,27 @@
 {% extends 'base.html' %}
+{% from '_macros.html' import cards %}
 
-{% block title %} Tutor {% endblock %}
+{% block title %}Painel do Tutor - SICAT{% endblock %}
+{% block funcao %}Tutor{% endblock %}
 
-{% block funcao %} Tutor: {% endblock %}
-{% block user %} {{usuario}} {% endblock %}
-
-{% block info1 %} Próximas Sessões (7 dias) {% endblock %}
-{% block info11 %} 4 {% endblock %}
-
-{% block info2 %} Demandas Críticas Atendíveis {% endblock %}
-{% block info21 %} 8 {% endblock %}
-
-{% block info3 %} Alunos Atendidos (Mês) {% endblock %}
-{% block info31 %} 55 {% endblock %}
-
-{% block info4 %} Taxa de Engajamento (%) {% endblock %}
-{% block info41 %} 75% {% endblock %}
-
-{% block opcoes %}
-
+{% block cards %}
+{{ cards([
+    ('Minhas Sessões', minhas_sessoes),
+    ('Meus Grupos', current_user.grupos|length)
+]) }}
 {% endblock %}
 
-{% block infos %}
-    <div class="bg-white p-6 rounded-lg shadow-md">
-        <h2 class="text-xl font-bold mb-4">Lista de Todos os Tutores</h2>
-        <p>Conteúdo da lista de tutores...</p>
+{% block conteudo %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-xl font-bold text-gray-800 mb-2">Olá, {{ current_user.nome }}</h2>
+    <p class="text-gray-600">Gerencie suas sessões de tutoria e acompanhe os alunos inscritos.</p>
+    <div class="flex flex-wrap gap-3 mt-4">
+        <a href="/sessoes/novo" class="bg-[#3498db] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors">
+            Cadastrar horário
+        </a>
+        <a href="/sessoes" class="bg-white text-[#002f6c] border border-[#002f6c] px-4 py-2 rounded-lg hover:bg-[#e6f0ff] transition-colors">
+            Ver sessões
+        </a>
     </div>
+</div>
 {% endblock %}

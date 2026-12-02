@@ -1,29 +1,23 @@
 {% extends 'base.html' %}
+{% from '_macros.html' import cards %}
 
-{% block title %} Tutorado {% endblock %}
+{% block title %}Painel do Aluno - SICAT{% endblock %}
+{% block funcao %}Aluno{% endblock %}
 
-{% block funcao %} Tutorado: {% endblock %}
-{% block user %} {{usuario}} {% endblock %}
-
-{% block info1 %} Sessões Disponíveis{% endblock %}
-{% block info11 %} 18 {% endblock %}
-
-{% block info2 %} Minhas Solicitações Pendentes {% endblock %}
-{% block info21 %} 2 {% endblock %}
-
-{% block info3 %} Sessões na Minha Agenda {% endblock %}
-{% block info31 %} 3 {% endblock %}
-
-{% block info4 %} Tutorias Participadas{% endblock %}
-{% block info41 %} 14 {% endblock %}
-
-{% block opcoes %}
-
+{% block cards %}
+{{ cards([
+    ('Sessões Disponíveis', sessoes_disponiveis),
+    ('Minhas Inscrições', minhas_inscricoes),
+    ('Meus Grupos', current_user.grupos|length)
+]) }}
 {% endblock %}
 
-{% block infos %}
-    <div class="bg-white p-6 rounded-lg shadow-md">
-        <h2 class="text-xl font-bold mb-4">Lista de Todos os Tutores</h2>
-        <p>Conteúdo da lista de tutores...</p>
-    </div>
+{% block conteudo %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-xl font-bold text-gray-800 mb-2">Olá, {{ current_user.nome }}</h2>
+    <p class="text-gray-600">Consulte as sessões de tutoria disponíveis e faça sua inscrição.</p>
+    <a href="/sessoes" class="inline-block mt-4 bg-[#3498db] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors">
+        Ver sessões
+    </a>
+</div>
 {% endblock %}

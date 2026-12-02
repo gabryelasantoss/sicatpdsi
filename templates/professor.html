@@ -1,29 +1,19 @@
 {% extends 'base.html' %}
 
-{% block title %} Professor {% endblock %}
+{% block title %}Painel do Professor - SICAT{% endblock %}
+{% block funcao %}Professor{% endblock %}
 
-{% block funcao %} Professor: {% endblock %}
-{% block user %} {{usuario}} {% endblock %}
-
-{% block info1 %} Sessões Agendadas {% endblock %}
-{% block info11 %} 12 {% endblock %}
-
-{% block info2 %} Demandas Críticas {% endblock %}
-{% block info21 %} 5 {% endblock %}
-
-{% block info3 %} Tutorias Realizadas (Mês) {% endblock %}
-{% block info31 %} 15 {% endblock %}
-
-{% block info4 %} Alunos Ativos {% endblock %}
-{% block info41 %} 95 {% endblock %}
-
-{% block opcoes %}
-
-{% endblock %}
-
-{% block infos %}
-    <div class="bg-white p-6 rounded-lg shadow-md">
-        <h2 class="text-xl font-bold mb-4">Lista de Todos os Tutores</h2>
-        <p>Conteúdo da lista de tutores...</p>
+{% block conteudo %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-xl font-bold text-gray-800 mb-2">Olá, {{ current_user.nome }}</h2>
+    <p class="text-gray-600">Acompanhe as tutorias e as sessões de estudo do seu curso.</p>
+    <div class="flex flex-wrap gap-3 mt-4">
+        <a href="/sessoes" class="bg-[#3498db] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors">
+            Ver sessões
+        </a>
+        <a href="/tutores" class="bg-white text-[#002f6c] border border-[#002f6c] px-4 py-2 rounded-lg hover:bg-[#e6f0ff] transition-colors">
+            Ver tutores
+        </a>
     </div>
+</div>
 {% endblock %}

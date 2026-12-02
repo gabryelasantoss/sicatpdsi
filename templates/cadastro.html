@@ -18,6 +18,12 @@
         </defs>
     </svg>
     <div class="frente cadastro column flex">
+    {% set mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+        {% for cat, m in mensagens %}
+            <div class="flash" role="alert"> {{m}} </div>
+        {% endfor %}
+    {% endif %}
         <h1>Cadastro</h1>
         <form class="flex column" action="/cadastro" method="post">
             <div class="flex labels">
@@ -46,7 +52,10 @@
                 <label for="funcao">FUNÇÃO:</label>
                 <select id="funcao" name="funcao">
                     <option value="aluno">Aluno</option>
+                    <option value="tutor">Tutor</option>
                     <option value="professor">Professor</option>
+                    <option value="professor_orientador">Professor Orientador</option>
+                    <option value="servidor">Servidor</option>
                 </select>
             </div>
             <button type="submit" class="botao">Cadastrar Usuário</button>

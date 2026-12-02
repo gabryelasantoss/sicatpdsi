@@ -3,235 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Carrega o Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <title>{% block title %} Dashboard - SICAT {% endblock %}</title>
-    
+    {% from '_macros.html' import icon %}
+    <title>{% block title %}SICAT{% endblock %}</title>
+
     <style>
-        /* Define a fonte Inter como padrão */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f4f7f9; /* Fundo do corpo (Main Content) */
+            font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+            background-color: #f4f7f9;
         }
-        /* Estilo para a barra lateral fechada/aberta */
         .sidebar-container {
             transition: width 0.3s ease-in-out;
-            min-height: 100vh; /* Garante que a barra lateral cubra toda a altura */
+            min-height: 100vh;
         }
-        /* Largura exata dos estados para replicar o design */
-        .aside-closed {
-            width: 80px; 
-            padding-top: 1rem; /* Padding superior para centralizar melhor os ícones */
-        }
-        .aside-open {
-            width: 250px; /* Um pouco mais estreito que o anterior, baseado na imagem */
-        }
-        /* Cor de hover dos links no sidebar (um azul muito claro) */
+        .aside-closed { width: 80px; padding-top: 1rem; }
+        .aside-open { width: 250px; }
         .nav-link:hover {
-            background-color: #e6f0ff; 
+            background-color: #e6f0ff;
             color: #002f6c;
         }
         .nav-link.active {
             background-color: #e6f0ff;
             color: #002f6c;
-            border-left: 4px solid #002f6c; /* Linha de destaque para o link ativo, se necessário */
+            border-left: 4px solid #002f6c;
         }
-        .user-info {
-            line-height: 1.2;
-            font-size: 0.85rem;
-        }
+        .user-info { line-height: 1.2; font-size: 0.85rem; }
     </style>
 </head>
 <body>
+    {% set dashboard_aberto = request.args.get('dashboard', '1') == '1' %}
+    {% set active_page = request.path %}
     <div class="min-h-screen flex flex-col">
-        
-        <!-- HEADER (Barra Superior Azul Escura - Cor #002f6c) -->
+
+        <!-- HEADER -->
         <header class="flex items-center justify-between h-16 bg-[#002f6c] text-white shadow-lg px-4 md:px-6 flex-shrink-0">
-            <!-- Logo SICAT (Esquerda) -->
             <div class="flex items-center space-x-3">
-                <div class="h-10 flex items-center justify-center">
-                    <img src="{{url_for('static', filename=('img/logo.svg'))}}" alt="">
-                </div>
+                <a href="/painel" class="h-10 flex items-center justify-center">
+                    <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="SICAT">
+                </a>
             </div>
-            
-            <!-- Informações do Usuário (Direita) -->
-            <div class="flex items-center space-x-3">
-                <!-- Imagem do Usuário (Placeholder) -->
+
+            <a href="/perfil" title="Meu perfil" class="flex items-center space-x-3 rounded-lg px-2 py-1 hover:bg-white/10 transition-colors">
                 <div class="h-10 w-10 rounded-full overflow-hidden bg-gray-300 flex-shrink-0">
-                    <!-- SVG Placeholder para a imagem do usuário -->
                     <svg class="h-full w-full text-gray-600" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M24 20.993V24H0v-3.007a12 12 0 0112-12s12 7.007 12 12zM12 12c3.313 0 6-2.687 6-6s-2.687-6-6-6-6 2.687-6 6 2.687 6 6 6z"/>
                     </svg>
                 </div>
                 <div class="user-info text-left">
-                    <!-- Variáveis Jinja para exibir as informações -->
-                    <p class="text-xs text-gray-300">{%block funcao%} {%endblock%}</p>
-                    <p class="font-semibold">{%block user%} {%endblock%}</p>
-
+                    <p class="text-xs text-gray-300">{% block funcao %}{{ current_user.funcao }}{% endblock %}</p>
+                    <p class="font-semibold">{% block user %}{{ current_user.nome }}{% endblock %}</p>
                 </div>
-            </div>
+            </a>
         </header>
 
-        <!-- CONTEÚDO PRINCIPAL (SIDEBAR + SEÇÃO) -->
+        <!-- CONTEÚDO PRINCIPAL -->
         <main class="flex flex-grow">
-            
-            <!-- SIDEBAR (Menu Lateral) -->
-            <aside class="sidebar-container bg-white shadow-xl flex-shrink-0 
-                         {% if dashboard_aberto %} aside-open p-4 {% else %} aside-closed px-2 pt-4 {% endif %} 
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar-container bg-white shadow-xl flex-shrink-0
+                         {% if dashboard_aberto %} aside-open p-4 {% else %} aside-closed px-2 pt-4 {% endif %}
                          border-r border-gray-200 transition-all duration-300 ease-in-out">
-                
-                <!-- Botão de Fechar/Abrir Sidebar (No topo, alinhado à direita quando aberto) -->
+
                 <div class="flex mb-6 {% if dashboard_aberto %} justify-end {% else %} justify-center {% endif %}">
-                    <a href="?dashboard={% if dashboard_aberto %}0{% else %}1{% endif %}" 
+                    <a href="?dashboard={% if dashboard_aberto %}0{% else %}1{% endif %}"
                        class="text-gray-500 hover:text-[#002f6c] transition-colors p-2 rounded-full hover:bg-gray-100">
-                        <!-- Ícone Chevron (Gira quando o dashboard está aberto) -->
-                        <svg class="w-5 h-5 transition-transform 
-                                   {% if dashboard_aberto %} rotate-180 {% endif %}" 
+                        <svg class="w-5 h-5 transition-transform {% if dashboard_aberto %} rotate-180 {% endif %}"
                              fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                         </svg>
                     </a>
                 </div>
-                
-                <!-- CONTEÚDO DA NAVEGAÇÃO -->
+
                 <nav class="space-y-2">
-                    
+                    {% set links = [
+                        ('/painel', 'Dashboard', 'dashboard'),
+                        ('/sessoes', 'Sessões', 'sessoes'),
+                        ('/tutores', 'Tutores', 'tutores'),
+                        ('/grupos', 'Grupos', 'grupos')
+                    ] %}
                     {% if dashboard_aberto %}
-                        <!-- Estado ABERTO: Ícone e Texto -->
-                        {% set active_page = request.path %}
-                        
-                        <a href="/" class="nav-link flex items-center p-3 text-gray-700 font-medium rounded-lg transition-colors {% if active_page == '/' %} active {% endif %}">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>
-                            Dashboard
-                        </a>
-                        
-                        <a href="/tutores" class="nav-link flex items-center p-3 text-gray-700 font-medium rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                            Tutores
-                        </a>
-                        
-                        <a href="/tutorados" class="nav-link flex items-center p-3 text-gray-700 font-medium rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
-                            Tutorados
-                        </a>
-                        
-                        <a href="/relatorios" class="nav-link flex items-center p-3 text-gray-700 font-medium rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M7 10h10"/></svg>
-                            Relatórios
-                        </a>
-                        
-                        <a href="/comunicacao" class="nav-link flex items-center p-3 text-gray-700 font-medium rounded-lg transition-colors">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                            Comunicação
-                        </a>
-                        
-                        {% block links %} 
-                            <!-- Links Dinâmicos adicionados por templates filhos -->
-                        {% endblock %}
-                        
-                        <!-- Link Sair (Sempre no final) -->
-                        <a href="/logout" class="flex items-center p-3 text-red-600 font-medium rounded-lg transition-colors mt-6">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-1 8h-10a2 2 0 01-2-2v-4h2v4h10V6H7V2a2 2 0 012-2h10a2 2 0 012 2v16a2 2 0 01-2 2z"/></svg>
-                            Sair
-                        </a>
-                        
+                        {% for href, texto, icone in links %}
+                            <a href="{{ href }}" class="nav-link flex items-center p-3 text-gray-700 font-medium rounded-lg transition-colors {% if active_page == href %} active {% endif %}">
+                                <span class="mr-3 flex-shrink-0">{{ icon(icone) }}</span>
+                                {{ texto }}
+                            </a>
+                        {% endfor %}
                     {% else %}
-                        <!-- Estado FECHADO: Apenas Ícones Centralizados -->
                         <div class="flex flex-col items-center space-y-4">
-                            <a href="/" class="p-2 text-gray-500 hover:text-[#002f6c] hover:bg-gray-100 rounded-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>
-                            </a>
-                            <a href="/tutores" class="p-2 text-gray-500 hover:text-[#002f6c] hover:bg-gray-100 rounded-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                            </a>
-                            <a href="/tutorados" class="p-2 text-gray-500 hover:text-[#002f6c] hover:bg-gray-100 rounded-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
-                            </a>
-                            <a href="/relatorios" class="p-2 text-gray-500 hover:text-[#002f6c] hover:bg-gray-100 rounded-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M7 10h10"/></svg>
-                            </a>
-                            <a href="/comunicacao" class="p-2 text-gray-500 hover:text-[#002f6c] hover:bg-gray-100 rounded-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                            </a>
-                            <a href="/logout" class="p-2 text-red-600 hover:bg-red-50 rounded-lg mt-6">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-1 8h-10a2 2 0 01-2-2v-4h2v4h10V6H7V2a2 2 0 012-2h10a2 2 0 012 2v16a2 2 0 01-2 2z"/></svg>
-                            </a>
+                            {% for href, texto, icone in links %}
+                                <a href="{{ href }}" title="{{ texto }}" class="p-2 text-gray-500 hover:text-[#002f6c] hover:bg-gray-100 rounded-lg">
+                                    {{ icon(icone) }}
+                                </a>
+                            {% endfor %}
                         </div>
                     {% endif %}
+
+                    <a href="/logoff" class="flex items-center p-3 text-red-600 font-medium rounded-lg transition-colors mt-6">
+                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3m0 0l4-4m-4 4l4 4M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>
+                        {% if dashboard_aberto %}Sair{% endif %}
+                    </a>
                 </nav>
-            </aside> 
-            
-            <!-- SEÇÃO DE CONTEÚDO PRINCIPAL -->
+            </aside>
+
+            <!-- SEÇÃO DE CONTEÚDO -->
             <section class="flex-grow p-4 md:p-8 space-y-6">
-                
-                <!-- Bloco de Cards (Estatísticas - 4 colunas) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <!-- Cards de estatísticas serão inseridos aqui (Exemplo: Usuários, Tutores, Alunos, Média) -->
-                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#002f6c]">
-                             <div class="flex justify-between items-center mb-2">
-                                <p class="text-gray-500 text-sm">{% block info1 %} {% endblock %}</p>
-                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
-                             </div>
-                             <h2 class="text-3xl font-bold text-gray-800">{% block info11 %} {% endblock %}</h2>
-                        </div>
-                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#002f6c]">
-                             <div class="flex justify-between items-center mb-2">
-                                <p class="text-gray-500 text-sm">{% block info2 %} {% endblock %}</p>
-                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
-                             </div>
-                             <h2 class="text-3xl font-bold text-gray-800">{% block info21 %} {% endblock %}</h2>
-                        </div>
-                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#002f6c]">
-                             <div class="flex justify-between items-center mb-2">
-                                <p class="text-gray-500 text-sm">{% block info3 %} {% endblock %}</p>
-                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
-                             </div>
-                             <h2 class="text-3xl font-bold text-gray-800">{% block info31 %} {% endblock %}</h2>
-                        </div>
-                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#002f6c]">
-                             <div class="flex justify-between items-center mb-2">
-                                <p class="text-gray-500 text-sm">{% block info4 %} {% endblock %}</p>
-                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
-                             </div>
-                             <h2 class="text-3xl font-bold text-gray-800">{% block info41 %} {% endblock %}</h2>
-                        </div>
-                </div>
-                
-                <!-- Bloco de Pesquisa, Filtro e Botão -->
-                <div class="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4">
-                    <!-- Pesquisa (Ocupa o máximo de espaço) -->
-                    <div class="flex-grow w-full sm:w-auto">
-                        <form method="get" action="" class="flex bg-white border border-gray-300 rounded-full overflow-hidden shadow-sm">
-                            <input type="text" name="q" placeholder="Pesquisar..." class="flex-grow p-3 text-gray-700 focus:outline-none border-none bg-transparent" />
-                            <button type="submit" class="p-3 bg-gray-50 text-gray-600 hover:bg-gray-100 transition-colors">
-                                🔍
-                            </button>
-                        </form>
-                    </div>
 
-                    <!-- Filtro (Dropdown) -->
-                    <select class="campo p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-[#002f6c] focus:border-[#002f6c] flex-shrink-0">
-                        {% block opcoes %} {% endblock %}
-                    </select>
+                {% with mensagens = get_flashed_messages(with_categories=true) %}
+                    {% if mensagens %}
+                        {% for categoria, m in mensagens %}
+                            <div class="bg-blue-50 border border-blue-200 text-[#002f6c] px-4 py-3 rounded-lg" role="alert">
+                                {{ m }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
 
-                    <!-- Botão Novo Tutor (Cor azul claro) -->
-                    <button class="bg-[#3498db] text-white p-3 rounded-lg shadow-md hover:bg-[#2980b9] transition-colors flex items-center space-x-1 flex-shrink-0">
-                        <span class="font-medium">Novo tutor</span>
-                        <!-- Ícone de adição -->
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16"/></svg>
-                    </button>
-                </div>
+                {% block cards %}{% endblock %}
 
-                {% block reusltados %}
-                {% endblock %}
-                
+                {% block conteudo %}{% endblock %}
+
             </section>
         </main>
-        
-        <!-- FOOTER (Rodapé - Fundo cinza claro) -->
+
+        <!-- FOOTER -->
         <footer class="h-10 bg-gray-100 text-gray-600 flex items-center justify-center text-sm border-t border-gray-200 flex-shrink-0">
-             © 2025 SICAT. Todos os direitos reservados.
+            © 2025 SICAT. Todos os direitos reservados.
         </footer>
     </div>
 </body>

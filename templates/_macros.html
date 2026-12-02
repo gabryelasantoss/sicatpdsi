@@ -1,0 +1,29 @@
+{% macro icon(name, cls='w-5 h-5') %}
+<svg class="{{ cls }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    {%- if name == 'dashboard' -%}
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+    {%- elif name == 'sessoes' -%}
+        <rect x="3" y="4" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/>
+    {%- elif name == 'tutores' -%}
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/>
+    {%- elif name == 'grupos' -%}
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    {%- endif -%}
+</svg>
+{% endmacro %}
+
+{% macro cards(items) %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for label, valor in items %}
+    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#002f6c]">
+        <p class="text-gray-500 text-sm">{{ label }}</p>
+        <h2 class="text-3xl font-bold text-gray-800">{{ valor }}</h2>
+    </div>
+    {% endfor %}
+</div>
+{% endmacro %}
